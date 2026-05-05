@@ -1,0 +1,41 @@
+[2026-04-30 10:43:26] [WARNING] [UNKNOWN] Unrecognized face. Distance: 1.00. Access DENIED
+[2026-04-30 10:43:48] [WARNING] [UNKNOWN] Unrecognized face. Distance: 1.00. Access DENIED
+[2026-04-30 10:57:02] [WARNING] [UNKNOWN] Unrecognized face. Distance: 1.00. Access DENIED
+[2026-04-30 10:57:13] [WARNING] [UNKNOWN] Unrecognized face. Distance: 1.00. Access DENIED
+[2026-04-30 11:44:34] [WARNING] [UNKNOWN] Unrecognized face. Distance: 1.00. Access DENIED
+[2026-04-30 11:44:47] [WARNING] [UNKNOWN] Unrecognized face. Distance: 1.00. Access DENIED
+[2026-04-30 11:44:56] [WARNING] [UNKNOWN] Unrecognized face. Distance: 1.00. Access DENIED
+[2026-04-30 11:45:08] [WARNING] [UNKNOWN] Unrecognized face. Distance: 1.00. Access DENIED
+[2026-04-30 11:45:39] [INFO] [REGISTER] rkgnngj registered. Role: Student
+[2026-04-30 11:46:00] [INFO] [RECOGNIZE] rkgnngj MATCHED. Distance: 0.30. Status: PRESENT
+[2026-04-30 11:46:14] [WARNING] [UNKNOWN] Unrecognized face. Distance: 0.66. Access DENIED
+[2026-04-30 11:47:00] [INFO] [REGISTER] Venkatesh Ozili registered. Role: Student
+[2026-04-30 11:47:14] [INFO] [RECOGNIZE] Venkatesh Ozili MATCHED. Distance: 0.25. Status: PRESENT
+[2026-04-30 11:47:23] [WARNING] [DUPLICATE] rkgnngj attempted again. Already marked at 11:46:00
+[2026-04-30 11:47:34] [WARNING] [DUPLICATE] Venkatesh Ozili attempted again. Already marked at 11:47:14
+[2026-04-30 11:51:37] [WARNING] [DUPLICATE] rkgnngj attempted again. Already marked at 11:46:00
+[2026-04-30 11:52:20] [WARNING] [DUPLICATE] rkgnngj attempted again. Already marked at 11:46:00
+[2026-04-30 11:52:30] [WARNING] [DUPLICATE] rkgnngj attempted again. Already marked at 11:46:00
+[2026-04-30 11:52:40] [WARNING] [DUPLICATE] rkgnngj attempted again. Already marked at 11:46:00
+[2026-04-30 11:56:32] [INFO] [REGISTER] rkgnngj registered. Role: Admin
+[2026-04-30 11:58:57] [WARNING] [DUPLICATE] Venkatesh Ozili attempted again. Already marked at 11:47:14
+[2026-04-30 12:00:20] [INFO] [REGISTER] satya registered. Role: Student
+[2026-04-30 12:00:32] [INFO] [RECOGNIZE] satya MATCHED. Distance: 0.37. Status: PRESENT
+[2026-04-30 12:05:00] [INFO] [REGISTER] chakraveni registered. Role: Student
+[2026-04-30 12:05:09] [INFO] [RECOGNIZE] chakraveni MATCHED. Distance: 0.20. Status: PRESENT
+[2026-04-30 12:05:18] [WARNING] [DUPLICATE] chakraveni attempted again. Already marked at 12:05:09
+[2026-04-30 12:07:13] [INFO] [REGISTER] prasanth registered. Role: Teacher
+[2026-04-30 12:07:21] [INFO] [RECOGNIZE] prasanth MATCHED. Distance: 0.13. Status: PRESENT
+[2026-04-30 14:36:08] [INFO] [REGISTER] santhosh registered. Role: Student
+[2026-04-30 14:36:17] [INFO] [RECOGNIZE] santhosh MATCHED. Distance: 0.18. Status: PRESENT
+[2026-04-30 15:04:20] [WARNING] [DUPLICATE] Venkatesh Ozili attempted again. Already marked at 11:47:14
+[2026-04-30 15:04:45] [WARNING] [DUPLICATE] Venkatesh Ozili attempted again. Already marked at 11:47:14
+[2026-05-04 10:11:37] [INFO] [REGISTER] avinash registered. Role: Student
+[2026-05-04 10:11:51] [INFO] [REGISTER] avinash registered. Role: Student
+[2026-05-04 10:11:56] [INFO] [RECOGNIZE] avinash MATCHED. Distance: 0.20. Status: PRESENT
+[2026-05-04 10:35:13] [INFO] [REGISTER] vijay registered. Role: Teacher
+[2026-05-04 10:35:28] [INFO] [RECOGNIZE] vijay MATCHED. Distance: 0.16. Status: PRESENT
+[2026-05-04 10:35:37] [WARNING] [DUPLICATE] vijay attempted again. Already marked at 10:35:28
+[2026-05-04 10:36:03] [WARNING] [DUPLICATE] avinash attempted again. Already marked at 10:11:56
+[2026-05-04 10:36:14] [WARNING] [DUPLICATE] avinash attempted again. Already marked at 10:11:56
+[2026-05-04 10:36:19] [INFO] [RECOGNIZE] Venkatesh Ozili MATCHED. Distance: 0.32. Status: PRESENT

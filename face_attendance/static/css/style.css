@@ -1,0 +1,312 @@
+:root {
+    --primary: #00ff88;
+    --primary-glow: rgba(0, 255, 136, 0.3);
+    --bg: #0a0b10;
+    --surface: #161b22;
+    --text: #e6edf3;
+    --error: #ff4d4d;
+    --warning: #ffcc00;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+}
+
+.orbitron {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+}
+
+/* --- Kiosk Layout --- */
+.kiosk-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+.kiosk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+#live-clock {
+    font-size: 1.5rem;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary);
+}
+
+/* --- Navigation --- */
+.top-nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.nav-btn {
+    text-decoration: none;
+    color: var(--bg);
+    background: var(--primary);
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.3s;
+    border: 1px solid var(--primary);
+}
+
+.nav-btn.secondary {
+    background: transparent;
+    color: var(--primary);
+}
+
+.nav-btn:hover {
+    box-shadow: 0 0 15px var(--primary-glow);
+    transform: translateY(-2px);
+}
+
+/* --- Video Scanner UI --- */
+.scanner-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 640px;
+    height: 480px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0, 255, 136, 0.1);
+    border: 2px solid rgba(0, 255, 136, 0.2);
+}
+
+#webcam {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Mirror effect */
+}
+
+/* Scan Line Animation */
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--primary);
+    box-shadow: 0 0 15px var(--primary);
+    animation: scan 3s linear infinite;
+    z-index: 5;
+}
+
+@keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+/* Face Brackets */
+.face-bracket {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--primary);
+    z-index: 10;
+}
+
+.top-left { top: 20px; left: 20px; border-right: 0; border-bottom: 0; }
+.top-right { top: 20px; right: 20px; border-left: 0; border-bottom: 0; }
+.bottom-left { bottom: 20px; left: 20px; border-right: 0; border-top: 0; }
+.bottom-right { bottom: 20px; right: 20px; border-left: 0; border-top: 0; }
+
+/* --- Countdown --- */
+#countdown-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+}
+
+#countdown-number {
+    font-size: 8rem;
+    font-family: 'Orbitron', sans-serif;
+    color: white;
+    text-shadow: 0 0 20px var(--primary);
+}
+
+/* --- Modals --- */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.success-card {
+    background: var(--surface);
+    width: 500px;
+    border-radius: 24px;
+    border: 2px solid var(--primary);
+    padding: 2rem;
+    box-shadow: 0 0 40px var(--primary-glow);
+    text-align: center;
+}
+
+.student-info {
+    display: flex;
+    gap: 1.5rem;
+    margin: 2rem 0;
+    text-align: left;
+}
+
+#res-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid var(--primary);
+}
+
+.door-icon {
+    font-size: 3rem;
+    animation: bounce 2s infinite;
+}
+
+.hidden { display: none !important; }
+
+/* --- Form Styles (Register) --- */
+.registration-box {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 0.8rem;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    color: white;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+button {
+    background: var(--primary);
+    color: black;
+    border: none;
+    padding: 1rem;
+    width: 100%;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px var(--primary-glow);
+}
+
+/* --- Dashboard Table --- */
+.table-container {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid rgba(0, 255, 136, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text);
+}
+
+th {
+    text-align: left;
+    padding: 1rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+    color: var(--primary);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+}
+
+td {
+    padding: 1.2rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.name-cell {
+    font-weight: 600;
+    color: white;
+}
+
+.badge {
+    background: rgba(0, 255, 136, 0.1);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-pill.present {
+    background: rgba(0, 255, 136, 0.2);
+    color: var(--primary);
+}
+
+.status-pill.late {
+    background: rgba(255, 204, 0, 0.2);
+    color: var(--warning);
+}
+
+#no-data {
+    text-align: center;
+    padding: 3rem;
+    color: #666;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}

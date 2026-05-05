@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Attendance - Live Scanner</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="scanner-page">
+    <div class="kiosk-container">
+        <header class="kiosk-header">
+            <div class="college-logo">🏛️</div>
+            <div class="header-text">
+                <h1 class="orbitron">SECURE ACCESS</h1>
+                <p>AI-Powered Attendance System</p>
+            </div>
+            <nav class="top-nav">
+                <a href="/register" class="nav-btn">Register New Face</a>
+                <a href="/dashboard" class="nav-btn secondary">View Dashboard</a>
+            </nav>
+            <div id="live-clock">00:00:00</div>
+        </header>
+
+        <main class="scanner-main">
+            <div class="video-wrapper">
+                <video id="webcam" autoplay muted></video>
+                <div class="scan-line"></div>
+                <div class="face-bracket top-left"></div>
+                <div class="face-bracket top-right"></div>
+                <div class="face-bracket bottom-left"></div>
+                <div class="face-bracket bottom-right"></div>
+                
+                <div id="countdown-overlay" class="hidden">
+                    <div id="countdown-number">3</div>
+                    <svg class="progress-ring" width="120" height="120">
+                        <circle class="progress-ring__circle" stroke="white" stroke-width="4" fill="transparent" r="52" cx="60" cy="60"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="status-footer">
+                <div id="status-text">CENTER YOUR FACE TO SCAN</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-content success-card">
+            <div class="access-header">
+                <span class="check-icon">✅</span>
+                <h2>ACCESS GRANTED</h2>
+            </div>
+            <div class="student-info">
+                <img id="res-photo" src="" alt="Student">
+                <div class="details">
+                    <h3 id="res-name">John Doe</h3>
+                    <p><strong>Role:</strong> <span id="res-role">-</span></p>
+                    <p><strong>Class:</strong> <span id="res-class">-</span></p>
+                    <p><strong>Time:</strong> <span id="res-time">-</span></p>
+                </div>
+            </div>
+            <div class="door-status">
+                <div class="door-icon open">🚪</div>
+                <span>DOOR OPEN</span>
+            </div>
+            <div id="modal-close-timer">Closing in 5...</div>
+        </div>
+    </div>
+
+    <!-- Duplicate/Unauthorized Modals can follow the same structure -->
+
+    <script src="/static/js/scanner.js"></script>
+</body>
+</html>

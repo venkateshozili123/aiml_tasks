@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Face Identity | Premium Employee Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+            --error: #ef4444;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            background: var(--glass);
+            padding: 1.5rem 2rem;
+            border-radius: 1.5rem;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Employee Grid Section */
+        .section-title {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .employee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .employee-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 1.25rem;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .emp-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--glass);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .emp-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .emp-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Scanning Section */
+        .scan-container {
+            background: var(--card-bg);
+            border-radius: 2rem;
+            padding: 3rem;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scan-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            animation: scanLine 3s infinite linear;
+        }
+
+        @keyframes scanLine {
+            0% { transform: translateY(-4px); }
+            100% { transform: translateY(400px); }
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .upload-zone.dragover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        #preview-img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 1rem;
+            display: none;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--glass-border);
+        }
+
+        .loader {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Result Modal/Overlay */
+        #result-card {
+            margin-top: 2rem;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            display: none;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            justify-content: center;
+        }
+
+        .result-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .unknown-warning {
+            background: rgba(239, 68, 68, 0.1) !important;
+            border-color: rgba(239, 68, 68, 0.2) !important;
+        }
+
+        .unknown-badge {
+            background: var(--error) !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            body { padding: 1rem; }
+            .scan-container { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>AI IDENTITY v2.0</h1>
+            </div>
+            <div class="actions">
+                <a href="/" class="btn btn-primary" style="background: var(--glass); border: 1px solid var(--glass-border);">Switch to Live Cam</a>
+            </div>
+        </header>
+
+        <div class="section-title">
+            <h2>Registered Employees</h2>
+            <button class="btn btn-primary" onclick="alert('Add employee modal would open here')">
+                <span>+</span> Add Employee
+            </button>
+        </div>
+
+        <div class="employee-grid" id="employee-list">
+            <!-- Demo Entries -->
+            <div class="employee-card">
+                <div class="emp-avatar">👤</div>
+                <div class="emp-info">
+                    <h3>Alice Johnson</h3>
+                    <p>ID: 101 • Engineering</p>
+                </div>
+            </div>
+            <div class="employee-card">
+                <div class="emp-avatar">👤</div>
+                <div class="emp-info">
+                    <h3>Bob Smith</h3>
+                    <p>ID: 102 • Marketing</p>
+                </div>
+            </div>
+            <div class="employee-card">
+                <div class="emp-avatar">👤</div>
+                <div class="emp-info">
+                    <h3>Charlie Brown</h3>
+                    <p>ID: 103 • Design</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="scan-container">
+            <h2 style="margin-bottom: 2rem;">Face Scanner</h2>
+            
+            <div id="drop-zone" class="upload-zone" onclick="document.getElementById('file-input').click()">
+                <span class="upload-icon">📸</span>
+                <p id="upload-text">Click or drag & drop face photo to scan</p>
+                <img id="preview-img" src="" alt="Preview">
+                <input type="file" id="file-input" hidden accept="image/*" onchange="handleFile(this)">
+            </div>
+
+            <button id="identify-btn" class="btn btn-primary" style="width: 100%; justify-content: center; height: 3.5rem; font-size: 1.1rem;" onclick="identifyEmployee()">
+                <span id="btn-text">Identify Employee</span>
+                <div class="loader" id="btn-loader"></div>
+            </button>
+
+            <div id="result-card">
+                <div class="result-header">
+                    <div id="result-status-badge" class="result-badge">MATCH FOUND</div>
+                    <h2 id="result-name">Student Name</h2>
+                </div>
+                <div id="result-details" style="margin-bottom: 1rem;">
+                    <p id="result-id-dept" style="color: var(--text-muted);">ID: 101 | Engineering</p>
+                    <p id="result-conf" style="font-weight: 600; color: var(--accent); margin-top: 0.5rem;">Confidence: 98%</p>
+                </div>
+                <p id="result-msg" style="font-style: italic; opacity: 0.9;">"Welcome message goes here..."</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentImageBase64 = null;
+
+        function handleFile(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentImageBase64 = e.target.result;
+                    document.getElementById('preview-img').src = currentImageBase64;
+                    document.getElementById('preview-img').style.display = 'block';
+                    document.getElementById('upload-text').style.display = 'none';
+                    document.getElementById('result-card').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Drag and drop logic
+        const dropZone = document.getElementById('drop-zone');
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(file);
+                document.getElementById('file-input').files = dataTransfer.files;
+                handleFile(document.getElementById('file-input'));
+            }
+        });
+
+        const employeeList = document.getElementById('employee-list');
+
+        async function loadEmployees() {
+            try {
+                const response = await fetch('/api/employees');
+                const employees = await response.json();
+                
+                if (employees.length > 0) {
+                    employeeList.innerHTML = '';
+                    employees.forEach(emp => {
+                        const card = document.createElement('div');
+                        card.className = 'employee-card';
+                        card.innerHTML = `
+                            <div class="emp-avatar">👤</div>
+                            <div class="emp-info">
+                                <h3>${emp.name}</h3>
+                                <p>ID: ${emp.id} • ${emp.department}</p>
+                            </div>
+                        `;
+                        employeeList.appendChild(card);
+                    });
+                }
+            } catch (err) {
+                console.error("Error loading employees:", err);
+            }
+        }
+
+        async function identifyEmployee() {
+            if (!currentImageBase64) {
+                alert("Please upload a photo first!");
+                return;
+            }
+
+            const btnText = document.getElementById('btn-text');
+            const btnLoader = document.getElementById('btn-loader');
+            const resultCard = document.getElementById('result-card');
+            const identifyBtn = document.getElementById('identify-btn');
+
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'block';
+            identifyBtn.disabled = true;
+            resultCard.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/ai-identify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ image: currentImageBase64 })
+                });
+
+                const data = await response.json();
+                
+                resultCard.style.display = 'block';
+                
+                if (data.status === 'success') {
+                    resultCard.className = '';
+                    document.getElementById('result-status-badge').className = 'result-badge';
+                    document.getElementById('result-status-badge').innerText = 'MATCH FOUND';
+                    document.getElementById('result-name').innerText = data.name;
+                    document.getElementById('result-id-dept').innerText = `ID: ${data.id} • ${data.department}`;
+                    document.getElementById('result-conf').innerText = `Confidence: ${(data.confidence * 100).toFixed(1)}%`;
+                    document.getElementById('result-conf').style.color = 'var(--accent)';
+                    document.getElementById('result-msg').innerText = `"${data.welcome_message}"`;
+                } else {
+                    resultCard.className = 'unknown-warning';
+                    document.getElementById('result-status-badge').className = 'result-badge unknown-badge';
+                    document.getElementById('result-status-badge').innerText = 'UNKNOWN';
+                    document.getElementById('result-name').innerText = "Unknown Employee";
+                    document.getElementById('result-id-dept').innerText = "No match found in roster";
+                    document.getElementById('result-conf').innerText = "Match confidence too low";
+                    document.getElementById('result-conf').style.color = 'var(--error)';
+                    document.getElementById('result-msg').innerText = "Security alert: Please register this person or verify identity manually.";
+                }
+
+            } catch (err) {
+                console.error(err);
+                alert("Error during identification");
+            } finally {
+                btnText.style.display = 'block';
+                btnLoader.style.display = 'none';
+                identifyBtn.disabled = false;
+            }
+        }
+
+        // Initialize
+        loadEmployees();
+    </script>
+</body>
+</html>

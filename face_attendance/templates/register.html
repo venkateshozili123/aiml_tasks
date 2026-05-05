@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Register - Face Attendance</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <div class="container">
+        <header>
+            <div class="header-main">
+                <h1>Student Registration</h1>
+                <p>Capture 10 photos for the master profile</p>
+            </div>
+            <nav class="top-nav">
+                <a href="/" class="nav-btn">Back to Scanning</a>
+                <a href="/dashboard" class="nav-btn secondary">View Dashboard</a>
+            </nav>
+        </header>
+
+        <div class="registration-box">
+            <div class="webcam-section">
+                <video id="video" autoplay muted></video>
+                <div class="overlay-box"></div>
+                <div id="progress-container" class="hidden">
+                    <div id="progress-bar"></div>
+                    <span id="progress-text">Capturing 0/10</span>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="e.g. John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label>Role</label>
+                    <select id="role">
+                        <option value="Student">Student</option>
+                        <option value="Teacher">Teacher</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Class</label>
+                    <input type="text" id="class" placeholder="e.g. CS-B">
+                </div>
+                <button id="start-btn" onclick="startRegistration()">Start Registration</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const progressContainer = document.getElementById('progress-container');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+
+        // Initialize Webcam
+        async function setupWebcam() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+            } catch (err) {
+                alert("Cannot access webcam: " + err);
+            }
+        }
+
+        async function startRegistration() {
+            const name = document.getElementById('name').value;
+            const role = document.getElementById('role').value;
+            const studentClass = document.getElementById('class').value;
+
+            if (!name) return alert("Please enter a name");
+
+            progressContainer.classList.remove('hidden');
+            let successfulPhotos = 0;
+
+            // Capture until we have 10 SUCCESSFUL photos
+            while (successfulPhotos < 10) {
+                const canvas = document.createElement('canvas');
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                canvas.getContext('2d').drawImage(video, 0, 0);
+                const imageData = canvas.toDataURL('image/jpeg');
+
+                try {
+                    const response = await fetch('/api/register-face', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            image: imageData,
+                            name: name,
+                            role: role,
+                            student_class: studentClass,
+                            photo_index: successfulPhotos + 1
+                        })
+                    });
+
+                    if (response.ok) {
+                        successfulPhotos++;
+                        const percent = (successfulPhotos / 10) * 100;
+                        progressBar.style.width = percent + "%";
+                        progressText.innerText = `Capturing ${successfulPhotos}/10 (Success)`;
+                    } else {
+                        progressText.innerText = `Searching for face... (${successfulPhotos}/10)`;
+                    }
+                } catch (err) {
+                    console.error("Capture error:", err);
+                }
+
+                // Small delay to prevent freezing the browser
+                await new Promise(resolve => setTimeout(resolve, 500));
+            }
+
+            alert("Registration Complete!");
+            window.location.href = "/";
+        }
+
+        setupWebcam();
+    </script>
+</body>
+</html>

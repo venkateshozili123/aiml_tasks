@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Dashboard - Secure Access</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <div class="container">
+        <header>
+            <div class="header-main">
+                <h1 class="orbitron">ATTENDANCE LOG</h1>
+                <p id="today-date">Loading date...</p>
+            </div>
+            <nav class="top-nav">
+                <a href="/" class="nav-btn">Back to Scanning</a>
+                <a href="/register" class="nav-btn">Register New Face</a>
+                <button onclick="fetchAttendance()" class="nav-btn secondary">🔄 Refresh</button>
+            </nav>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="table-container">
+                <table id="attendance-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Clock-In Time</th>
+                            <th>Date</th>
+                            <th>Attempts</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendance-body">
+                        <!-- Data will be injected here -->
+                    </tbody>
+                </table>
+                <div id="no-data" class="hidden">No attendance recorded today.</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function fetchAttendance() {
+            try {
+                const response = await fetch('/api/attendance');
+                const data = await response.json();
+                
+                const body = document.getElementById('attendance-body');
+                const noData = document.getElementById('no-data');
+                body.innerHTML = '';
+
+                if (data.length === 0) {
+                    noData.classList.remove('hidden');
+                } else {
+                    noData.classList.add('hidden');
+                    data.forEach(row => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${row.index}</td>
+                            <td class="name-cell">${row.name}</td>
+                            <td>${row.time}</td>
+                            <td>${row.date}</td>
+                            <td><span class="badge">${row.attempts}</span></td>
+                            <td><span class="status-pill ${row.status.toLowerCase()}">${row.status}</span></td>
+                        `;
+                        body.appendChild(tr);
+                    });
+                }
+            } catch (err) {
+                console.error("Dashboard error:", err);
+            }
+        }
+
+        // Set today's date
+        document.getElementById('today-date').innerText = new Date().toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'long', year: 'numeric'
+        });
+
+        // Auto-refresh every 30 seconds
+        setInterval(fetchAttendance, 30000);
+        fetchAttendance();
+    </script>
+</body>
+</html>
